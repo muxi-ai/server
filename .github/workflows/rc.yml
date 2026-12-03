@@ -106,7 +106,7 @@ jobs:
           ./muxi-server init <<EOF
           test-server
           7890
-          test@example.com
+          n
           EOF
           
           ./muxi-server start &
@@ -146,7 +146,7 @@ jobs:
           $initInput = @"
           test-server
           7890
-          test@example.com
+          n
           "@
           $initInput | .\muxi-server.exe init; $true
           
