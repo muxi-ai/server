@@ -1,6 +1,10 @@
 # Changelog
 
-## Unreleased
+## [Unreleased]
+
+### Newsletter signup removed
+
+- Removed the email signup prompt and confirmation messages from `muxi-server init`. Fresh setup, editing, and overriding now proceed directly to server configuration.
 
 ### Tuning state preserved across deployments
 
