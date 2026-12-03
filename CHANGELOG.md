@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased]
+## [1.20261203.0] - 2026-12-03
 
 ### Newsletter signup removed
 
