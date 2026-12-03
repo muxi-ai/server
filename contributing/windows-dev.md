@@ -42,7 +42,6 @@ muxi-server init
 Follow the prompts to configure:
 - **Server Name:** My Dev Server
 - **Port:** 7890 (default)
-- **Admin Email:** dev@example.com
 
 ### Start Server
 

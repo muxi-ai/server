@@ -357,29 +357,6 @@ func cmdInit() error {
 	// Interactive prompts
 	var serverName string
 	var port int
-	var email string
-
-	// Email first (breaks autopilot pattern)
-	fmt.Println(strings.Repeat(boxH, 60))
-	fmt.Println("EMAIL FOR UPDATES AND NOTIFICATIONS")
-	fmt.Println(strings.Repeat(boxH, 60))
-	fmt.Print("\n")
-	fmt.Println("Stay informed about:")
-	fmt.Printf("  %s Security updates and patches\n", bullet)
-	fmt.Printf("  %s New features and improvements\n", bullet)
-	fmt.Printf("  %s Breaking changes and migrations\n", bullet)
-	fmt.Print("\n")
-	fmt.Print("Email (optional but recommended): ")
-	email, _ = reader.ReadString('\n')
-	email = strings.TrimSpace(email)
-
-	// Show confirmation if email provided
-	if email != "" {
-		fmt.Printf("\n%s Thank you! We've sent you a confirmation email.\n", checkMark)
-	}
-	fmt.Print("\n")
-	fmt.Println(strings.Repeat(boxH, 60))
-	fmt.Print("\n")
 
 	// Server Name
 	defaultName := ""
@@ -556,11 +533,6 @@ func cmdInit() error {
 			Port:      findAvailableRCEPort(),
 			AuthToken: rce.GenerateAuthToken(),
 		},
-	}
-
-	// Store email if provided (TODO: add to config struct)
-	if email != "" {
-		fmt.Printf("%s Email registered: %s\n", checkMark, email)
 	}
 
 	// Write config file
