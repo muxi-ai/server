@@ -22,6 +22,7 @@ jobs:
         uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v5
         with:
           go-version: '1.26'
+          check-latest: true
           cache-dependency-path: src/go.sum
       
       - name: Install dependencies
@@ -62,7 +63,7 @@ jobs:
           fi
       
       - name: Upload coverage
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v5
+        uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v5
         with:
           files: ./src/coverage.out
           flags: unittests

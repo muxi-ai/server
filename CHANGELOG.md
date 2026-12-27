@@ -1,5 +1,12 @@
 # Changelog
 
+## [Unreleased]
+
+### Security
+
+- `POST /rpc/dev/run` now validates `formation_id` with the same rules as deploys, and rejects a formation config whose `id` contains a path separator. Before, such an ID could point the server at files outside the formations directory.
+- Release binaries are built with the latest Go 1.26 patch release, so they include current Go standard library security fixes. `golang.org/x/sys` moves to 0.51.0.
+
 ## [1.20261203.0] - 2026-12-03
 
 ### Newsletter signup removed
