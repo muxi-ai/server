@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased]
+## [1.20261227.0] - 2026-12-27
 
 ### Security
 
