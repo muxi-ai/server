@@ -6,6 +6,7 @@ import (
 	"net/http"
 	"os"
 	"path/filepath"
+	"strings"
 	"time"
 
 	"github.com/muxi-ai/server/pkg/formation"
@@ -75,6 +76,11 @@ func (s *Server) HandleDevRun(w http.ResponseWriter, r *http.Request) {
 		}
 	} else if req.FormationID != "" {
 		// Draft directory mode (Console)
+		if err := registry.ValidateFormationID(req.FormationID); err != nil {
+			respondDevError(w, http.StatusBadRequest, req.FormationID, err.Error())
+			return
+		}
+
 		muxiDir, err := getMuxiDir()
 		if err != nil {
 			respondDevError(w, http.StatusInternalServerError, req.FormationID, err.Error())
@@ -113,6 +119,12 @@ func (s *Server) HandleDevRun(w http.ResponseWriter, r *http.Request) {
 
 	if formationID == "" {
 		respondDevError(w, http.StatusBadRequest, "", "Formation ID not found in formation.afs")
+		return
+	}
+
+	// The ID becomes part of the log and PID file names, so it must not contain a path.
+	if strings.ContainsAny(formationID, `/\`) {
+		respondDevError(w, http.StatusBadRequest, "", "Formation ID must not contain path separators")
 		return
 	}
 
