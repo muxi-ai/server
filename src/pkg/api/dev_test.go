@@ -207,3 +207,34 @@ func TestHandleDevStop_NotFound(t *testing.T) {
 		t.Error("Expected success=false for nonexistent formation")
 	}
 }
+
+func TestHandleDevRun_RejectsFormationIDWithPath(t *testing.T) {
+	server := createTestServer(t)
+
+	configDir := t.TempDir()
+	config := "schema: \"1.0.0\"\nid: ../../escape\ndescription: test\n"
+	if err := os.WriteFile(filepath.Join(configDir, "formation.afs"), []byte(config), 0644); err != nil {
+		t.Fatal(err)
+	}
+
+	bodies := map[string]DevRunRequest{
+		"formation_id in request": {FormationID: "../../escape"},
+		"id in formation config":  {Path: configDir},
+	}
+	for name, body := range bodies {
+		t.Run(name, func(t *testing.T) {
+			payload, _ := json.Marshal(body)
+			req := httptest.NewRequest("POST", "/rpc/dev/run", bytes.NewReader(payload))
+			w := httptest.NewRecorder()
+
+			server.HandleDevRun(w, req)
+
+			if w.Code != http.StatusBadRequest {
+				t.Errorf("Status = %d, want %d: %s", w.Code, http.StatusBadRequest, w.Body.String())
+			}
+			if !strings.Contains(strings.ToLower(w.Body.String()), "formation id must") {
+				t.Errorf("unexpected error: %s", w.Body.String())
+			}
+		})
+	}
+}
