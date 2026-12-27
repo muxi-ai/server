@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Security
+
+- `POST /rpc/dev/run` now validates `formation_id` with the same rules as deploys, and rejects a formation config whose `id` contains a path separator. Before, such an ID could point the server at files outside the formations directory.
+
 ## [1.20261203.0] - 2026-12-03
 
 ### Newsletter signup removed
